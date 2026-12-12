@@ -25,8 +25,6 @@
         .nav-links { display: flex; list-style: none; gap: 2rem; align-items: center; }
         .nav-links a { color: white; text-decoration: none; transition: color 0.3s; }
         .nav-links a:hover { color: #fbbf24; }
-        .btn-login { background: #fbbf24; color: #1a365d; padding: 8px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; transition: all 0.3s; }
-        .btn-login:hover { background: #f6a81c; }
 
         /* Page Header */
         .page-header { background: linear-gradient(135deg, #1a365d 0%, #2c5282 100%); color: white; padding: 140px 5% 80px; text-align: center; }
@@ -101,9 +99,6 @@
             <li><a href="index-en.html#about">About Us</a></li>
             <li><a href="index-en.html#contact">Contact</a></li>
         </ul>
-        <div class="user-menu" id="userMenu">
-            <a href="login.html" class="btn-login">Login / Register</a>
-        </div>
     </nav>
 
     <!-- Page Header -->
@@ -506,7 +501,6 @@
                 <a href="index-en.html">Home</a>
                 <a href="index-en.html#products">Products</a>
                 <a href="blog.html">Blog</a>
-                <a href="login.html">Login</a>
             </div>
             <div>
                 <h3>Product Categories</h3>
@@ -541,22 +535,6 @@
             });
         }
 
-        // Check login status
-        function checkAuth() {
-            const userMenu = document.getElementById('userMenu');
-            const user = localStorage.getItem('komalUser');
-            if (user) {
-                const userData = JSON.parse(user);
-                userMenu.innerHTML = `
-                    <div style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
-                        <div style="width: 35px; height: 35px; background: #fbbf24; color: #1a365d; display: flex; align-items: center; justify-content: center; font-weight: bold; border-radius: 50%;">${userData.name.charAt(0).toUpperCase()}</div>
-                        <span style="color: white;">${userData.name}</span>
-                    </div>
-                `;
-            }
-        }
-
-        checkAuth();
     </script>
 </body>
 </html>

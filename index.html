@@ -497,7 +497,7 @@
     <div class="top-bar">
         <div class="top-bar-left">
             <span> kenny@chinakomal.com</span>
-            <span> WeChat/Cell: +86 177 7787 8139</span>
+            <span> +86 17777878139 / 18600109655</span>
         </div>
         <div class="top-bar-right">
             <a href="#contact">Contact</a> | 
@@ -517,8 +517,6 @@
             <li><a href="#about">About Us</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
-        <div class="user-menu" id="userMenu">
-        </div>
     </nav>
 
     <!-- Banner -->
@@ -768,8 +766,7 @@
             <div>
                 <h3>Contact Us</h3>
                 <p> kenny@chinakomal.com</p>
-                <p> WeChat/Cell: +86 177 7787 8139</p>
-                <p> Whatsapp: +86 18600109655</p>
+                <p> +86 17777878139 / 18600109655</p>
                 <p> NO.1 Huoxing 3rd Street, Economic development zone, Tongzhou District, Beijing, China</p>
             </div>
             <div>
@@ -835,39 +832,6 @@
         // Initialize cart count
         updateCartCount();
 
-        // User authentication check
-        function checkUserAuth() {
-            const userMenu = document.getElementById('userMenu');
-            const user = localStorage.getItem('komalUser');
-            
-            if (user) {
-                const userData = JSON.parse(user);
-                const userMenuDiv = userMenu.querySelector('.cart-icon');
-                userMenu.innerHTML = `
-                    <div class="user-info" onclick="window.location.href='user-center.html'" style="display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; margin-right: 1rem;">
-                        <div class="user-avatar">${userData.name.charAt(0).toUpperCase()}</div>
-                        <span style="color: white; font-weight: 600;">${userData.name}</span>
-                    </div>
-                    <a href="#" onclick="logout(); return false;" style="color: #cbd5e0; font-size: 0.9rem;">Logout</a>
-                `;
-                updateCartCount();
-            } else {
-                const cartIcon = userMenu.querySelector('.cart-icon');
-                const loginLink = document.createElement('a');
-                loginLink.href = 'login.html';
-                loginLink.className = 'btn-login';
-                loginLink.textContent = 'Login';
-                userMenu.appendChild(loginLink);
-            }
-        }
-
-        function logout() {
-            localStorage.removeItem('komalUser');
-            window.location.reload();
-        }
-
-        // Check user auth on page load
-        checkUserAuth();
     </script>
 </body>
 </html>

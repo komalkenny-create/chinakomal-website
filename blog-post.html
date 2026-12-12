@@ -54,25 +54,8 @@
             color: #fbbf24;
         }
 
-        .user-menu {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
 
-        .btn-login {
-            background: #fbbf24;
-            color: #1a365d;
-            padding: 8px 20px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s;
-        }
 
-        .btn-login:hover {
-            background: #f6a81c;
-        }
 
         /* Article Header */
         .article-header {
@@ -380,9 +363,6 @@
             <li><a href="index-en.html#about">About Us</a></li>
             <li><a href="index-en.html#contact">Contact</a></li>
         </ul>
-        <div class="user-menu" id="userMenu">
-            <!-- Will be populated by JavaScript -->
-        </div>
     </nav>
 
     <!-- Article Header -->
@@ -424,15 +404,6 @@
         <section class="comments-section">
             <h2> Comments (<span id="commentCount">3</span>)</h2>
             
-            <!-- Comment Form -->
-            <div class="comment-form" id="commentForm" style="display: none;">
-                <textarea id="commentText" placeholder="Share your thoughts..."></textarea>
-                <button class="btn-submit" onclick="submitComment()">Post Comment</button>
-            </div>
-            
-            <div id="loginPrompt" style="text-align: center; padding: 2rem; background: #f7fafc; border-radius: 10px;">
-                <p style="color: #718096; margin-bottom: 1rem;">Please <a href="login.html" style="color: #E85D3F;">login</a> to leave a comment</p>
-            </div>
 
             <!-- Comment List -->
             <div class="comment-list" id="commentList">
@@ -454,8 +425,6 @@
                 <h3>Quick Links</h3>
                 <a href="index-en.html">Home</a>
                 <a href="blog.html">Blog</a>
-                <a href="login.html">Login</a>
-                <a href="register.html">Register</a>
             </div>
         </div>
         <div class="footer-bottom">
@@ -606,63 +575,9 @@
             `).join('');
         }
 
-        function checkAuth() {
-            const userMenu = document.getElementById('userMenu');
-            const commentForm = document.getElementById('commentForm');
-            const loginPrompt = document.getElementById('loginPrompt');
-            const user = localStorage.getItem('komalUser');
-            
-            if (user) {
-                const userData = JSON.parse(user);
-                userMenu.innerHTML = `
-                    <div style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;" onclick="window.location.href='user-center.html'">
-                        <div class="user-avatar" style="width: 35px; height: 35px; background: #fbbf24; color: #1a365d; display: flex; align-items: center; justify-content: center; font-weight: bold; border-radius: 50%;">${userData.name.charAt(0).toUpperCase()}</div>
-                        <span style="color: white;">${userData.name}</span>
-                    </div>
-                    <a href="#" onclick="logout(); return false;" style="color: #cbd5e0;">Logout</a>
-                `;
-                commentForm.style.display = 'block';
-                loginPrompt.style.display = 'none';
-            } else {
-                userMenu.innerHTML = `
-                    <a href="login.html" class="btn-login">Login / Register</a>
-                `;
-                commentForm.style.display = 'none';
-                loginPrompt.style.display = 'block';
-            }
-        }
-
-        function submitComment() {
-            const text = document.getElementById('commentText').value;
-            if (!text.trim()) {
-                alert('Please enter a comment');
-                return;
-            }
-
-            const user = JSON.parse(localStorage.getItem('komalUser'));
-            const newComment = {
-                id: comments.length + 1,
-                author: user.name,
-                initial: user.name.charAt(0).toUpperCase(),
-                date: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
-                content: text
-            };
-
-            comments.unshift(newComment);
-            document.getElementById('commentCount').textContent = comments.length;
-            loadComments();
-            document.getElementById('commentText').value = '';
-        }
-
-        function logout() {
-            localStorage.removeItem('komalUser');
-            window.location.reload();
-        }
-
         // Initialize
         loadArticle();
         loadComments();
-        checkAuth();
     </script>
 </body>
 </html>
