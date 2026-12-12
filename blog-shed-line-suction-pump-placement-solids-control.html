@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Where to Cut the Shed Line: Centrifugal Pump Placement in a Rig Solids Control System | CHINA KOMAL</title>
+    <meta name="description" content="How to decide where the shed line takes suction on a drilling rig, why upstream and downstream of the shakers are different systems, and how to size and place the pump that feeds the desander and desilter cones.">
+    <meta name="keywords" content="shed line suction, centrifugal pump solids control, desander feed pump, desilter feed pump placement, drilling rig mud system piping, flooded suction cyclone, mud cleaner feed pump, drilling fluids, CHINA KOMAL">
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://chinakomal.com/blog-shed-line-suction-pump-placement-solids-control.html">
+    <meta property="og:title" content="Where to Cut the Shed Line: Centrifugal Pump Placement in a Rig Solids Control System">
+    <meta property="og:description" content="How to decide where the shed line takes suction on a drilling rig, why upstream and downstream of the shakers are different systems, and how to size and place the pump that feeds the desander and desilter cones.">
+    <meta property="og:image" content="https://chinakomal.com/images/blog-default.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://chinakomal.com/blog-shed-line-suction-pump-placement-solids-control.html">
+    <meta property="twitter:title" content="Where to Cut the Shed Line: Centrifugal Pump Placement in a Rig Solids Control System">
+    <meta property="twitter:description" content="How to decide where the shed line takes suction on a drilling rig, why upstream and downstream of the shakers are different systems, and how to size and place the pump that feeds the desander and desilter cones.">
+    <meta property="twitter:image" content="https://chinakomal.com/images/blog-default.jpg">
+
+    <link rel="canonical" href="https://chinakomal.com/blog-shed-line-suction-pump-placement-solids-control.html">
+
+    <meta property="twitter:description" content="How to size hydrocyclone desanders and desilters on a drilling rig: cut point, cone sizing against volume flow, pressure drop, cone count and spare cone planning.">
+    <meta property="twitter:image" content="https://chinakomal.com/images/blog-default.jpg">
+
+    <link rel="canonical" href="https://chinakomal.com/blog-desander-desilter-sizing-solids-control.html">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        nav {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo { color: white; font-size: 1.5rem; font-weight: bold; text-decoration: none; }
+
+        .nav-links { list-style: none; display: flex; gap: 2rem; }
+        .nav-links a { color: white; text-decoration: none; transition: color 0.3s; }
+        .nav-links a:hover { color: #fbbf24; }
+
+        .article-header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 6rem 2rem 4rem;
+            text-align: center;
+        }
+
+        .article-header h1 { font-size: 2.5rem; max-width: 800px; margin: 0 auto 1rem; line-height: 1.3; }
+        .article-meta { font-size: 0.95rem; opacity: 0.85; }
+        .article-meta span { margin: 0 0.8rem; }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 3rem 2rem; }
+
+        .article-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .article-content h2 {
+            color: #1e3c72;
+            margin: 2.5rem 0 1.5rem;
+            font-size: 2rem;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+
+        .article-content h3 { color: #2a5298; margin: 2rem 0 1rem; font-size: 1.5rem; }
+
+        .article-content p { margin-bottom: 1.5rem; font-size: 1.1rem; line-height: 2; }
+
+        .article-content ul, .article-content ol { margin: 1.5rem 0 1.5rem 2rem; }
+        .article-content li { margin-bottom: 0.8rem; font-size: 1.1rem; }
+
+        .article-content table { width: 100%; border-collapse: collapse; margin: 1.5rem 0 2rem; }
+        .article-content th { background: #1e3c72; color: white; padding: 0.9rem 1rem; text-align: left; font-size: 1rem; }
+        .article-content td { border: 1px solid #ddd; padding: 0.9rem 1rem; font-size: 1rem; }
+        .article-content tr:nth-child(even) td { background: #f8f9fb; }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            border-left: 4px solid #667eea;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 5px;
+        }
+
+        .highlight-box h4 { color: #1e3c72; margin-bottom: 0.8rem; font-size: 1.3rem; }
+
+        .cta-box {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 2.5rem;
+            margin: 3rem 0;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .cta-box h3 { color: white; margin-bottom: 1rem; font-size: 1.8rem; }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #1e3c72;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1rem;
+            transition: transform 0.3s;
+        }
+
+        .cta-button:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+
+        footer {
+            background: #1e3c72;
+            color: white;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .footer-section h4 { margin-bottom: 1rem; font-size: 1.2rem; }
+        .footer-section ul { list-style: none; }
+        .footer-section ul li { margin-bottom: 0.5rem; }
+        .footer-section a { color: #ccc; text-decoration: none; transition: color 0.3s; }
+        .footer-section a:hover { color: white; }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #2a5298;
+            color: #ccc;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .article-header h1 { font-size: 2rem; }
+            .article-content { padding: 1.5rem; }
+            .footer-content { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="index-en.html" class="logo">CHINA KOMAL</a>
+            <ul class="nav-links">
+                <li><a href="index-en.html">Home</a></li>
+                <li><a href="index-en.html#products">Products</a></li>
+                <li><a href="news.html">News</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="index-en.html#about">About</a></li>
+                <li><a href="index-en.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    
+    <header class="article-header">
+        <h1>Where to Cut the Shed Line: Centrifugal Pump Placement in a Rig Solids Control System</h1>
+        <div class="article-meta">
+            <span>📅 December 10, 2026</span>
+            <span>✍️ By CHINA KOMAL Team</span>
+            <span>⏱️ 10 min read</span>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="article-content">
+
+<p>Ask three contractors where the shed line should take its suction and you will get three answers. Ask them why, and the answers become less confident. The shed line — the pump and piping that divert part of the mud stream for the desander, desilter or mud cleaner — is one of the least discussed and most consequential details in a solids control layout, because it decides what the cones actually see before any of the separation equipment gets a chance to do its job.</p>
+
+<p>The pump itself is usually the cheapest line item on the solids control package and the easiest to get wrong. It is often specified last, sized from whatever is left in the budget, and installed wherever there was room on the deck. The result is a system that runs, shows pressure on a gauge, and still leaves the mud in worse condition than the shaker alone would have managed.</p>
+
+<p>This article covers the decision that matters most: where to take the suction. It then covers the placement and pumping arrangements that follow from that choice, and the checks a buyer can make on the layout drawing before the equipment is built.</p>
+
+<h2>What the Shed Line Is For</h2>
+
+<p>Solids control equipment only separates what passes through it. The shakers receive the full returning mud stream by gravity, which is why they are the first stage and why they are relatively hard to mis-pipe. Everything downstream of them — desander, desilter, mud cleaner, centrifuge — is fed by a pump, and a pump can only deliver what is in front of its suction.</p>
+
+<p>That makes the feed arrangement part of the separation performance, not a utility detail. The four questions the arrangement has to answer are:</p>
+
+<ul>
+<li><strong>What is in the fluid at the suction?</strong> The solids the stage is supposed to remove must still be present, and must not have already been separated out somewhere else.</li>
+<li><strong>How much of it is gas?</strong> Cyclone performance degrades sharply with entrained air, and a suction taken where the mud is still falling or agitating will pull air along with fluid.</li>
+<li><strong>Is the flow stable?</strong> Cyclones need a steady feed at a steady pressure; a suction level that moves with the mud tank will not deliver it.</li>
+<li><strong>What happens when someone shuts a valve?</strong> The arrangement has to be operable by a crew on a night tour without flooding a compartment or starving a downstream stage.</li>
+</ul>
+
+<h2>The Suction Decision: Upstream of the Shakers or Downstream</h2>
+
+<p>In practice there are two schools of thought, and the disagreement is real rather than a matter of taste.</p>
+
+<h3>Taking suction from the flowing ditch ahead of the shakers</h3>
+
+<p>This arrangement draws from the gumbo box or the flow line ahead of the shaker screens, so the shed line sees the full returning stream, coarse cuttings included.</p>
+
+<p>The argument for it is that the desander and desilter are then genuinely part of the primary removal chain rather than a polishing stage: they see the solids as they come out of the hole, and the cones do their work on the whole population rather than on what the shakers left behind. On rigs with high penetration rates in reactive formations, some crews find this shortens the time that fine solids spend in the system.</p>
+
+<p>The arguments against are equally concrete:</p>
+
+<ul>
+<li><strong>Coarse solids reach the cones.</strong> A desilter cone with a small apex is not built to pass the cuttings a desander or a shaker would normally stop. Taking suction upstream of the shakers asks the desilter to handle material it was never sized for, and the practical result is plugged cones.</li>
+<li><strong>The fluid is not yet degassed and not yet stable.</strong> Mud arriving from the flow line carries gas and moves fast; both are bad for hydrocyclone separation.</li>
+<li><strong>The screens still have to take the full stream anyway.</strong> Taking part of the flow ahead of the shakers removes volume from the shaker feed but not the coarse solids proportionally, so the shaker duty is not reduced in proportion to the flow taken.</li>
+</ul>
+
+<h3>Taking suction downstream of the shakers</h3>
+
+<p>This arrangement draws from the sand trap or the shaker discharge compartment, so the shed line sees mud that has been screened.</p>
+
+<p>This is the arrangement used on most modern rigs and on most packaged solids control systems, and it is the one that matches the way the stages are sized: the shakers take the coarse fraction, the cones take the fines, and each is fed what it was designed for. The cones are protected from oversize material, the fluid is more settled, and the performance of the desander and desilter is predictable against their capacity curves.</p>
+
+<p>The disadvantage is the one that has driven contractors back to the upstream arrangement: the settling time between the shaker discharge and the pump suction is short, and on an agitated sand trap some of the sand fraction can settle out before it ever reaches the cones, where it stays in the tank and gets re-suspended later. A suction taken low in the compartment, without dead zones, mitigates most of this.</p>
+
+<div class="highlight-box"><h4>Field Note</h4><p>The question to ask before arguing about the suction point is what the apex sizes are. A shed line taken upstream of the shakers needs a desander ahead of the desilter, and a desander whose cones are sized for the full flow, because it is now doing the coarse protection the shakers would otherwise do. That is a different system from the one usually quoted.</p></div>
+
+<h2>What the Layout Should Deliver at the Suction</h2>
+
+<p>Whichever school the rig follows, four conditions should hold at the pump suction. They can all be checked on a drawing, and they are all frequently violated.</p>
+
+<h3>Flooded suction</h3>
+
+<p>The feed pump should draw from a compartment without pulling air. A suction line that draws from near the surface, or from a compartment that runs partly empty, will pull air and entrain it into the cones. Air in a hydrocyclone shortens the effective separation path, degrades the cut, and produces an underflow that sprays unevenly. Specifying a submerged suction with adequate submergence depth is the cheap fix, and it is the one most often skipped because the deck height made a low suction awkward.</p>
+
+<h3>No air drawn into the tank at the suction point</h3>
+
+<p>Just as important as the pump suction is the state of the compartment the suction draws from. A discharge pipe that drops mud into the compartment from above creates turbulence and aeration right where the pump is trying to draw quiescent fluid. Baffles and a stilling arrangement at the shaker discharge are installation details that decide whether the downstream equipment is fed settled mud or foam.</p>
+
+<h3>A short, simple suction run</h3>
+
+<p>Shed line suction piping is usually larger than the discharge and should be short, with few bends. Every elbow adds pressure loss on the suction side, and a suction-side restriction shows up as cavitation rather than as a low reading on the gauge. The trap is to site the pump where it is convenient to maintain and then run a long suction line to the compartment; the pump then has a clean access path and a permanently compromised feed.</p>
+
+<h3>Isolation per stage</h3>
+
+<p>A stage that cannot be isolated cannot be worked on while the rig circulates. Each pump and each cone bank should have valves that let the crew take one stage out without stopping the well programme. This looks like a plumbing detail and behaves like an availability feature: the rigs that complain about solids control downtime are usually the ones that cannot isolate a plugged desilter without tripping the pumps.</p>
+
+<h2>Pump Selection for the Cones</h2>
+
+<p>The shed line pump has one job: deliver the cone bank's rated flow at the cone bank's rated inlet pressure. It is not a transfer pump with a generous margin, and it is not sized from the tank volume.</p>
+
+<p>Three points decide whether it does the job:</p>
+
+<table>
+    <tr><th>What to check</th><th>Why it matters</th><th>Common failure</th></tr>
+    <tr><td>Flow at the duty point, not at shutoff</td><td>The cone bank's capacity curve is quoted at a working pressure; the pump must deliver the corresponding flow at that pressure, not at its maximum</td><td>Pump specified by motor power or by "it can do 200 m³/h", which is an open-discharge figure</td></tr>
+    <tr><td>Total head includes the manifold and the cones</td><td>The cones themselves are the pressure control device in the system; the pump head must cover manifold losses plus the cone's rated drop</td><td>Head calculated for piping only, so the bank runs under-pressure</td></tr>
+    <tr><td>Materials and shaft seal matched to the mud</td><td>Abrasive, sometimes chemically treated mud wears pumps and seals faster than water; parts availability decides recovery time</td><td>Standard construction and a seal that cannot be re-packed by the crew</td></tr>
+</table>
+
+<p>For the pump type, centrifugal pumps are the standard choice for shed line duty because they deliver high volume at a relatively constant head, which suits a cyclone bank. Vertical pumps are used where deck space is tight and the suction can be short; horizontal pumps where access for maintenance is better. The trade-off is not about efficiency but about which failure the rig can tolerate: a vertical pump in a compartment is hard to service but avoids a long suction line, and a horizontal pump is easy to service but needs the suction to be designed carefully.</p>
+
+<p>Whatever the type, the pump should be sized with the manifold, not before it. A pump selected to the cone bank's needs and then plumbed through an undersized or badly arranged header will not deliver, and the resulting under-pressure is usually diagnosed as a pump fault rather than a piping one. Where the rig's mud weight or flow range will vary across the life of the contract, it is worth stating the pump duty at the top of the range in the specification — the same discipline applied to <a href="blog-desander-desilter-sizing-solids-control.html">sizing the cones themselves</a>.</p>
+
+<h2>Shed Line Dead Zones and What They Cost</h2>
+
+<p>Tank arrangement is part of the pumping system, and the failure mode that costs the most is the dead zone: a compartment, corner or low region where mud sits without being circulated through the cones.</p>
+
+<p>Solids settle in a dead zone, and once they are there they are effectively outside the solids control system. They stay until something disturbs them — a tank cleaning, a weight-up, a change in the flow path — and then they re-enter the active system as a slug of fine solids. That slug is what turns up as an unexplained viscosity rise, a mud weight that will not come down, or a centrifuge that suddenly starts discharging heavy solids after weeks of running clean.</p>
+
+<p>Two practical rules keep dead zones small:</p>
+
+<ul>
+<li><strong>Agitation in every compartment</strong> that holds active mud, with the gun or mixer arranged to keep the whole volume moving rather than just the inlet corner. Our guide to <a href="blog-mud-tank-sizing-agitation-guide.html">mud tank sizing and agitation</a> covers the arrangement in more detail.</li>
+<li><strong>A suction that draws from the bottom of the compartment</strong>, so the material that settles is the material that gets pumped to the cones, rather than clean fluid from mid-depth.</li>
+</ul>
+
+<p>These two rules also explain why the agitator and the shed line pump should be selected together. A tank with good agitation and no bottom suction sends its settled solids nowhere; a tank with bottom suction and no agitation leaves the far corners untouched. The system works when both are present, and the pump is the half that is usually left out of the discussion.</p>
+
+<h2>Operating Checks the Crew Can Make</h2>
+
+<p>Once the line is running, the checks are short and they catch most problems before they become mud costs.</p>
+
+<ol>
+<li><strong>Gauge pressure at the manifold</strong> against the cone bank's rated figure — the one instrument that shows whether the cones are being fed correctly.</li>
+<li><strong>Underflow pattern on every cone</strong> — a fan, not a rope and not a dribble. Our <a href="blog-desander-desilter-sizing-solids-control.html">desander and desilter sizing guide</a> covers what each pattern means.</li>
+<li><strong>Pump suction condition</strong> — listen for cavitation, check for air, and confirm the compartment level is not running near the suction mouth.</li>
+<li><strong>Discharge temperature and seal condition</strong> — a seal that is starting to fail shows here before it fails completely.</li>
+<li><strong>Tank levels and compartment balance</strong> — a compartment that rises or falls unexpectedly is a valve left open or a suction taking more than the system can return, and both send solids the wrong way.</li>
+</ol>
+
+<p>For the transfer side of the mud system — moving fluid between tanks and keeping the compartments balanced — our guide to <a href="blog-centrifugal-transfer-charge-pumps-mud-system-guide.html">centrifugal transfer and charge pumps</a> covers a related but separate set of decisions. The two are often specified together and should not be confused: the shed line pump is sized against a cone bank, and the transfer pump is sized against the volume it has to move.</p>
+
+<h2>What to Specify When Buying</h2>
+
+<p>Six items ask the supplier to commit in writing to the arrangement rather than to a component list:</p>
+
+<ol>
+<li><strong>The suction point on the drawing</strong>, named as a compartment and a position within it, with the submergence depth stated.</li>
+<li><strong>Pump flow and head at the duty point</strong> that corresponds to the cone bank's rated inlet pressure — not a maximum figure.</li>
+<li><strong>The manifold arrangement</strong> that the pump is sized against, including valve and header bore.</li>
+<li><strong>Pump construction and seal type</strong>, and which wear parts the rig should carry as spares.</li>
+<li><strong>Isolation valves</strong> for each stage, with the position shown on the layout.</li>
+<li><strong>Agitation and suction arrangement in the feed compartment</strong>, so that settled solids are returned to the cones rather than accumulated.</li>
+</ol>
+
+<p>Solids control is a chain, and the pump placement decides whether the cones see the right mud. A correctly sized desilter behind a shed line taking suction from an aerated compartment is a well-specified piece of equipment that will not deliver its cut point. The buying question is less about which pump and more about what the pump is standing in.</p>
+
+<h2>Summary</h2>
+
+<p>The shed line suction point is a design decision with a measurable outcome, and it should be chosen deliberately rather than by deck convenience. Suction downstream of the shakers is the arrangement that matches the way desanders and desilters are sized, provided the compartment is agitated and the suction draws from the bottom. Suction upstream of the shakers changes the system into a different one, in which the cones take the coarse fraction as well as the fines and the cone selection has to follow. In both cases the pump must be sized against the cone bank's rated flow and pressure at a flooded suction, and the compartment it draws from must not be allowed to become a settling tank. Get those four things right and the rest of the solids control chain has a chance to work.</p>
+
+<div class="cta-box"><h3>Need the Shed Line Designed With the Cones?</h3><p>CHINA KOMAL INTERNATIONAL CO., LTD supplies desanders, desilters, mud cleaners, shale shakers, decanter centrifuges and the centrifugal and charge pumps, manifolds and valves that feed them, for drilling rigs and workover operations. Send us your rig layout, tank arrangement and maximum circulating rate, and our technical team will recommend the suction point, pump duty and cone configuration as one package. Contact us today for a quotation.</p><a href="index-en.html#contact" class="cta-button">Contact Us →</a></div>
+            <p><em>Published: December 10, 2026</em></p>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>CHINA KOMAL</h4>
+                <p>Professional oilfield equipment manufacturer — drilling equipment, solids control systems, mud pump parts, shaker screens, and high-pressure pumps.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index-en.html">Home</a></li>
+                    <li><a href="index-en.html#products">Products</a></li>
+                    <li><a href="news.html">News</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Products</h4>
+                <ul>
+                    <li><a href="index-en.html#products">Drilling Equipment</a></li>
+                    <li><a href="index-en.html#products">Solids Control</a></li>
+                    <li><a href="index-en.html#products">Mud Pump Parts</a></li>
+                    <li><a href="index-en.html#products">Shaker Screens</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <ul>
+                    <li>📧 kenny@chinakomal.com</li>
+                    <li>📞 +86 17777878139</li>
+                    <li>🌐 chinakomal.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 CHINA KOMAL INTERNATIONAL CO., LTD. All Rights Reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
