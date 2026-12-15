@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading a Drilling-Fluid Centrifugal Pump Operating Point After System Resistance Changes | CHINA KOMAL</title>
+<meta name="description" content="When throttling, pipe deposits or tank level change, a drilling-fluid centrifugal pump moves to a new intersection of pump and system curves. Read head, power, efficiency and NPSH together, and ask for curves tied to the actual offered configuration.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reading a Drilling-Fluid Centrifugal Pump Operating Point After System Resistance Changes">
+<meta property="og:description" content="When throttling, pipe deposits or tank level change, a drilling-fluid centrifugal pump moves to a new intersection of pump and system curves. Read head, power, efficiency and NPSH together, and ask for curves tied to the actual offered configuration.">
+<meta property="og:url" content="https://chinakomal.com/blog-technical-2026-12-15.html">
+<meta property="article:published_time" content="2026-12-15">
+<link rel="canonical" href="https://chinakomal.com/blog-technical-2026-12-15.html">
+
+<style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', 'Microsoft YaHei', Arial, sans-serif; line-height: 1.8; color: #333; }
+
+        /* Navigation Bar */
+        .navbar { background: #1a365d; color: white; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; position: fixed; width: 100%; top: 0; z-index: 1000; }
+        .logo { font-size: 1.8rem; font-weight: bold; color: #fbbf24; }
+        .nav-links { display: flex; list-style: none; gap: 2rem; align-items: center; }
+        .nav-links a { color: white; text-decoration: none; transition: color 0.3s; }
+        .nav-links a:hover { color: #fbbf24; }
+
+        /* Page Header */
+        .page-header { background: linear-gradient(135deg, #1a365d 0%, #2c5282 100%); color: white; padding: 140px 5% 80px; text-align: center; }
+        .page-header h1 { font-size: 3rem; margin-bottom: 1rem; }
+        .page-header p { font-size: 1.2rem; opacity: 0.9; max-width: 600px; margin: 0 auto; }
+
+        /* Blog Grid */
+        .blog-container { max-width: 1200px; margin: 0 auto; padding: 60px 20px; }
+        .blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 2rem; }
+
+        /* Blog Card */
+        .blog-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.08); transition: transform 0.3s, box-shadow 0.3s; }
+        .blog-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+        .card-header { padding: 2rem 2rem 1rem; }
+        .card-category { display: inline-block; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 4px 14px; border-radius: 15px; font-size: 0.8rem; font-weight: 600; margin-bottom: 1rem; }
+        .card-category.product { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .card-category.technical { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .card-category.tips { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .card-title { font-size: 1.4rem; color: #1a365d; margin-bottom: 0.75rem; line-height: 1.4; }
+        .card-title a { color: inherit; text-decoration: none; }
+        .card-title a:hover { color: #2c5282; }
+        .card-excerpt { color: #718096; font-size: 0.95rem; line-height: 1.7; }
+        .card-footer { padding: 1rem 2rem 1.5rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #edf2f7; margin-top: 1rem; }
+        .card-meta { display: flex; align-items: center; gap: 1rem; font-size: 0.85rem; color: #a0aec0; }
+        .author-avatar { width: 32px; height: 32px; border-radius: 50%; background: #fbbf24; color: #1a365d; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.8rem; }
+        .read-more { color: #E85D3F; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+        .read-more:hover { text-decoration: underline; }
+
+        /* Featured Post */
+        .featured-post { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.08); margin-bottom: 3rem; display: grid; grid-template-columns: 1fr 1fr; }
+        .featured-badge { display: inline-block; background: linear-gradient(135deg, #fbbf24 0%, #f6a81c 100%); color: #1a365d; padding: 4px 14px; border-radius: 15px; font-size: 0.8rem; font-weight: 700; margin-bottom: 1rem; }
+        .featured-content { padding: 3rem; }
+        .featured-title { font-size: 2rem; color: #1a365d; margin-bottom: 1rem; line-height: 1.3; }
+        .featured-excerpt { color: #718096; font-size: 1rem; line-height: 1.8; margin-bottom: 1.5rem; }
+        .featured-meta { display: flex; align-items: center; gap: 1.5rem; color: #a0aec0; font-size: 0.9rem; margin-bottom: 1.5rem; }
+        .btn-featured { display: inline-block; background: #E85D3F; color: white; padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s; }
+        .btn-featured:hover { background: #d44f2b; transform: translateY(-2px); }
+        .featured-visual { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .featured-visual img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Search & Filter */
+        .blog-filters { display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .filter-btn { padding: 8px 20px; border: 2px solid #e2e8f0; border-radius: 25px; background: white; color: #4a5568; cursor: pointer; font-size: 0.9rem; transition: all 0.3s; }
+        .filter-btn:hover, .filter-btn.active { border-color: #1a365d; background: #1a365d; color: white; }
+
+        /* Footer */
+        .footer { background: #1a365d; color: white; padding: 50px 5% 20px; }
+        .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 2rem; }
+        .footer h3 { color: #fbbf24; margin-bottom: 1rem; }
+        .footer p, .footer a { color: #cbd5e0; margin-bottom: 0.5rem; display: block; text-decoration: none; }
+        .footer-bottom { text-align: center; padding-top: 2rem; border-top: 1px solid #2c5282; color: #cbd5e0; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .page-header h1 { font-size: 2rem; }
+            .blog-grid { grid-template-columns: 1fr; }
+            .featured-post { grid-template-columns: 1fr; }
+            .featured-visual { min-height: 200px; }
+        }
+    </style>
+<style>
+.technical-article{max-width:49rem;margin:3rem auto;padding:1rem 1.5rem;font-size:1.05rem;line-height:1.7;color:#162c45}
+.technical-article h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.13;margin:1rem 0}
+.technical-article h2{font-size:1.45rem;margin:1.8rem 0 .6rem}
+.technical-article p{margin:0 0 1rem}.technical-article ol{padding-left:1.6rem}
+.technical-article a{color:#174d91;text-decoration:underline}
+</style></head><body>
+<nav class="navbar">
+        <div class="logo">CHINA KOMAL</div>
+        <ul class="nav-links">
+            <li><a href="index-en.html">Home</a></li>
+            <li><a href="index-en.html#products">Products</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="index-en.html#about">About Us</a></li>
+            <li><a href="index-en.html#contact">Contact</a></li>
+        </ul>
+    </nav>
+<main class="technical-article"><article>
+<a href="blog.html">Back to Blog</a>
+<h1>Reading a Drilling-Fluid Centrifugal Pump Operating Point After System Resistance Changes</h1>
+<time datetime="2026-12-15">2026-12-15</time>
+<p>When throttling, pipe deposits or tank level change, a drilling-fluid centrifugal pump moves to a new intersection of pump and system curves. Read head, power, efficiency and NPSH together, and ask for curves tied to the actual offered configuration.</p>
+<h2>Why a resistance change moves the operating point</h2>
+<p>A centrifugal pump delivers different flow rates at different differential pressures, and its head-versus-flow curve describes that behavior for a given pump configuration. The system characteristic separately states the head required as a function of flow, combining static contributions and flow-dependent losses. <a href="https://www.energy.gov/sites/prod/files/2014/05/f16/pump.pdf" aria-label="Source 1">[1]</a> <a href="https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/system-characteristic-curve-1116274" aria-label="Source 2">[2]</a></p>
+<p>The operating point is the intersection of the pump curve and the system curve. System-side changes such as throttling, pipe deposits or a changing tank level can move that intersection, while a change in rotational speed shifts the pump curve and also moves the operating point. <a href="https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/system-characteristic-curve-1116274" aria-label="Source 2">[2]</a> <a href="https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/operating-point-1117036" aria-label="Source 3">[3]</a></p>
+<p>For a drilling-fluid transfer or feed pump serving ancillary solids control equipment, the practical question is therefore not just what the pump can deliver in isolation, but where it lands after the system curve changes for the actual equipment and path. <a href="https://chinakomal.com/product-centrifugal-pump.html" aria-label="Source 4">[4]</a> <a href="https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/system-characteristic-curve-1116274" aria-label="Source 2">[2]</a></p>
+<h2>What the new operating point should be read against</h2>
+<p>Do not read head alone. Manufacturer performance charts can show head, efficiency, shaft power and required net positive suction head over a range of flows, and these are distinct curves plotted against flow. <a href="https://www.energy.gov/sites/prod/files/2014/05/f16/pump.pdf" aria-label="Source 1">[1]</a> <a href="https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/characteristic-curve-1117926" aria-label="Source 5">[5]</a></p>
+<p>That matters when resistance has moved the pump to a different flow. Check the corresponding efficiency and power point, and compare required net positive suction head with the suction conditions at the source; fluid properties and conditions at the suction source matter when estimating those conditions. <a href="https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/characteristic-curve-1117926" aria-label="Source 5">[5]</a> <a href="https://www.energy.gov/sites/prod/files/2014/05/f16/pump.pdf" aria-label="Source 1">[1]</a></p>
+<p>Pump curves apply to defined circumstances. If the fluid or test basis differs from the curve&#39;s basis, do not infer fluid-specific performance without checking that basis. <a href="https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/characteristic-curve-1117926" aria-label="Source 5">[5]</a></p>
+<h2>What to ask a supplier for</h2>
+<p>The product page for CHINA KOMAL&#39;s centrifugal pumps lists drilling-fluid transfer and feeding ancillary solids control equipment as applications and gives capacity and head ranges, but it does not show a full head-versus-flow curve for each offered configuration. <a href="https://chinakomal.com/product-centrifugal-pump.html" aria-label="Source 4">[4]</a></p>
+<p>If a buyer is evaluating such a pump for a duty where resistance may change, request the curves for the actual offered configuration and the system information used to interpret them, rather than relying only on the listed ranges. <a href="https://chinakomal.com/product-centrifugal-pump.html" aria-label="Source 4">[4]</a> <a href="https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/system-characteristic-curve-1116274" aria-label="Source 2">[2]</a> <a href="https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/characteristic-curve-1117926" aria-label="Source 5">[5]</a></p>
+<p>Make the comparison conditional on the intended path: use the system curve for that path and the pump curve for the proposed speed and configuration, then check the new intersection against the other performance curves. <a href="https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/system-characteristic-curve-1116274" aria-label="Source 2">[2]</a> <a href="https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/operating-point-1117036" aria-label="Source 3">[3]</a> <a href="https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/characteristic-curve-1117926" aria-label="Source 5">[5]</a></p>
+<h2>A practical reading sequence</h2>
+<p>Start with the changed system condition: identify whether the shift comes from throttling, pipe deposits, tank level or a speed change, and revise the system or pump curve accordingly. <a href="https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/operating-point-1117036" aria-label="Source 3">[3]</a></p>
+<p>Then locate the new intersection and read the associated head, power, efficiency and required net positive suction head points from the relevant curves. If the intersection falls outside the supplied curve range or the curve basis is unclear, ask the supplier for clarification before treating the reading as representative. <a href="https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/system-characteristic-curve-1116274" aria-label="Source 2">[2]</a> <a href="https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/characteristic-curve-1117926" aria-label="Source 5">[5]</a> <a href="https://www.energy.gov/sites/prod/files/2014/05/f16/pump.pdf" aria-label="Source 1">[1]</a></p>
+<p>For solids control buyers, this sequence keeps the discussion anchored to the pump&#39;s actual installation and offered configuration rather than to a headline capacity and head range. <a href="https://chinakomal.com/product-centrifugal-pump.html" aria-label="Source 4">[4]</a> <a href="https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/system-characteristic-curve-1116274" aria-label="Source 2">[2]</a></p>
+<h2>Sources</h2><ol><li><a href="https://www.energy.gov/sites/prod/files/2014/05/f16/pump.pdf">U.S. Department of Energy — Improving Pumping System Performance</a></li>
+<li><a href="https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/system-characteristic-curve-1116274">KSB — System characteristic curve</a></li>
+<li><a href="https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/operating-point-1117036">KSB — Operating point</a></li>
+<li><a href="https://chinakomal.com/product-centrifugal-pump.html">CHINA KOMAL — Centrifugal pumps for solids control</a></li>
+<li><a href="https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/characteristic-curve-1117926">KSB — Centrifugal pump characteristic curves</a></li></ol>
+</article></main>
+<footer class="footer">
+        <div class="footer-content">
+            <div>
+                <h3>Contact Us</h3>
+                <p>📧 kenny@chinakomal.com</p>
+                <p>📞 +86 17777878139 / 18600109655</p>
+                <p>📍 NO.1 Huoxing 3rd Street, Economic development zone, Tongzhou District, Beijing, China</p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <a href="index-en.html">Home</a>
+                <a href="index-en.html#products">Products</a>
+                <a href="blog.html">Blog</a>
+            </div>
+            <div>
+                <h3>Product Categories</h3>
+                <a href="index-en.html#products">Drilling Equipment</a>
+                <a href="index-en.html#products">Solids Control Systems</a>
+                <a href="index-en.html#products">Well Control Equipment</a>
+                <a href="index-en.html#products">Mud Pumps</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 CHINA KOMAL INTERNATIONAL CO., LTD. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body></html>
